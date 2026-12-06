@@ -1,0 +1,10 @@
+﻿Reference,Problem,Method,Data,Uncertainty,Information,Replanning,Scope limit
+Kroodsma et al. [2],Fishing footprint,Track classification,AIS,Coverage caveats,—,—,Transmitting data
+Paolo et al. [3],Maritime activity,Imagery and tracking,SAR and AIS,Visibility differences,—,—,Activity assessment
+Hu et al. [4],IUU patrol,"SPI, APB, DQN","AIS, SAR, encounters",Risk evidence,Risk reward,Search parameter control,Different task and route objective
+Vansteenwegen et al. [5],Optional services,Orienteering survey,Benchmark literature,Varies by variant,Prize collection,Varies by variant,No maritime exposure model
+Kool et al. [8],Routing,Learned construction,Routing instances,Instance variation,Task reward where applicable,—,Routing benchmarks
+Brody et al. [11],Representation,Dynamic graph attention,Graph benchmarks,—,—,—,Node prediction work
+Krause et al. [13],Sensor placement,Gaussian-process mutual information,Spatial measurements,Spatial dependence,Information criterion,Sensor placement,Different resource model
+Pillac et al. [14],Dynamic routing,Review of information arrival and decisions,Routing literature,Information arrival,Varies by variant,Rolling decisions,Survey scope
+This work,Surveillance fleet,"Union MILP, ACO, PPO and replay","AIS, SAR, encounters",Record and Gaussian indices,Unique cell gain,"Static, periodic, adaptive",One region and simulated missions

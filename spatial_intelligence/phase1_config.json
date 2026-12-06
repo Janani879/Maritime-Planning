@@ -1,0 +1,22 @@
+﻿{
+  "neighbor_mode": "8",
+  "priority_threshold": 0.30,
+  "persistence_percentile": 0.90,
+  "persistence_decay": 0.35,
+  "recency_tau_months": 2.0,
+  "uncertainty_weights": [0.40, 0.15, 0.15, 0.30],
+  "observation_noise": 0.02,
+  "observation_noise_sensitivity": [0.005, 0.02, 0.08],
+  "variance_floor": 0.000001,
+  "early_residual_variance": 0.02,
+  "model": {"hidden": 16, "heads": 2, "dropout": 0.15},
+  "tasks": {"priority_threshold": 0.30, "gain_threshold": 0.05, "information_candidate_limit": 30,
+            "eps_km": 80.0, "min_samples": 3,
+            "observation_radius_km": 75.0, "service_hours": 2.0, "deadline_hours": 168.0},
+  "profiles": {
+    "smoke": {"seeds": [42], "epochs": 3, "patience": 2, "mc_passes": 4},
+    "research": {"seeds": [42, 133, 251], "epochs": 55, "patience": 9, "mc_passes": 20},
+    "extended": {"seeds": [42, 133, 251, 367, 479], "epochs": 100, "patience": 15, "mc_passes": 40}
+  }
+}
+

@@ -1,0 +1,11 @@
+symbol_or_parameter,setting,units_or_context
+GATv2,2 × 16 heads + 16 hidden decoder,spatial encoder
+GAT dropout,0.15,dimensionless
+Policy,32 × 32 actor and critic,85 features
+Adam learning rate,0.0005,PPO
+"Gamma, GAE, clipping",".97, .95, .20",PPO
+Mixing / evaporation,.05–.95 / .02–.50,continuous
+Training episodes,"4, 6 or 8 iterations with two ants",interval two
+Final training steps,18432,aggregate
+Training seeds,"42, 133, 251",independent policy fit
+Splits,February–August / September–October / November–December,train / validation / test

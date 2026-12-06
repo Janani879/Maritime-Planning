@@ -1,0 +1,107 @@
+metadata:
+  generated: "2026-12-03"
+  source_tasks: "User-provided Person 1 Weeks 1-4 task breakdown"
+  last_updated: "2026-12-03"
+summary:
+  total_tasks: 16
+  completed_tasks: 16
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+tasks:
+  - task_id: "W1-DATA"
+    description: "Inspect and validate Phase 1 files, schemas, and counts"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/data_validation.py"
+          change_type: "created"
+          description: "Phase 1 validation and discrepancy reporting"
+    verification:
+      build_passed: true
+      test_results:
+        command: "python -m pytest -q"
+        passed: 11
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "No Phase 1 discrepancies."
+  - task_id: "W1-U"
+    description: "Build normalized monthly uncertainty indicators"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/uncertainty_model.py"
+          change_type: "created"
+          description: "Five sub-indicators and uncertainty weighting"
+  - task_id: "W1-P"
+    description: "Build strictly causal temporal persistence"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/temporal_persistence.py"
+          change_type: "created"
+  - task_id: "W1-G"
+    description: "Construct and export 505-node 8-neighbor spatial graph"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/graph_builder.py"
+          change_type: "created"
+  - task_id: "W2-GAT"
+    description: "Build lightweight PyTorch Geometric GAT"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/gat_model.py"
+          change_type: "created"
+  - task_id: "W2-TRAIN"
+    description: "Train chronological masked reconstruction GAT"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/train_gat.py"
+          change_type: "created"
+  - task_id: "W3-TASK"
+    description: "Generate priority and information tasks with DBSCAN"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/task_generation.py"
+          change_type: "created"
+  - task_id: "W4-EVAL"
+    description: "Run sensitivity, robustness, DBSCAN, and baseline evaluation"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/evaluation.py"
+          change_type: "created"
+  - task_id: "W4-FIG"
+    description: "Generate publication-quality PNG and PDF figures"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/generate_figures.py"
+          change_type: "created"
+  - task_id: "W4-DOC"
+    description: "Document assumptions and downstream interfaces"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "spatial_intelligence/README.md"
+          change_type: "created"
+pending_tasks: []
+untracked_changes: []
+traceability_chain:
+  - chain_id: "TRACE-P1-W1-W4"
+    requirement: "Person 1 complete technical scope"
+    plan_item: "Weeks 1-4"
+    tasks: ["W1-DATA", "W1-U", "W1-P", "W1-G", "W2-GAT", "W2-TRAIN", "W3-TASK", "W4-EVAL", "W4-FIG", "W4-DOC"]
+    files: ["spatial_intelligence"]
+    status: "complete"
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "GAT/PPO parity and patrol performance gains remain unvalidated."
+  blocking_issues: []

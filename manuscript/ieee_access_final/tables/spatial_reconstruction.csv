@@ -1,0 +1,6 @@
+﻿Method,Replicates,MAE,RMSE
+Historical mean,3,0.04911,0.10775
+Neighborhood mean,3,0.03699,0.08629
+IDW,3,0.03811,0.08774
+GCN,3,0.05119,0.10794
+GATv2,3,0.05131,0.11073

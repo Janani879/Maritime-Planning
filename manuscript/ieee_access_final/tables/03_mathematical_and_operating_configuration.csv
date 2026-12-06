@@ -1,0 +1,9 @@
+symbol_or_parameter,setting,units_or_context
+"C_P, C_I",Unique covered priority / information,fraction
+D,Fleet water-path distance,km
+T_k,Available active endurance,hours
+"q_i, b_i",Service duration and service-start deadline,hours
+"x, y, z","Arc, assignment and cell decisions",binary
+Priority / information / distance / lateness,.46 / .44 / .10 / .18,fixed common weights
+Simulated vessels,1–4,per test case
+Simulated endurance per vessel,25.3–47.0,hours

@@ -1,0 +1,12 @@
+﻿Symbol,Role,Domain or units
+"c, i, j, k","Marine cell, task or route node, task or route node, vessel",Indices
+"E, V, K, C⁰","Eligible cells, optional tasks, vessels, previously covered cells",Finite sets
+"oₖ, eₖ, Aₖ","Origin, terminal and permitted vessel arcs",Nodes and arc set
+"Sᵢ, hᵢ",Task service footprint and priority indicator,Set and binary
+"dᵢⱼ, sₖ, Tₖ, tₖ","Water distance, speed, active endurance and start clock","km, km/h, h, h"
+"qᵢ, bᵢ, H","Service duration, deadline, lateness horizon",h
+"xᵢⱼₖ, yᵢₖ, z꜀","Vessel arc, vessel assignment, newly covered cell",Binary
+"aᵢₖ, lᵢₖ, uᵢₖ","Relative service start, visited tardiness and rank","h, h, bounded rank"
+"P꜀, I꜀",Surveillance priority and information opportunity,"Dimensionless, nats"
+"Rₚ, Rᵢ, Rᴅ","Reference priority, information and distance","Dimensionless, nats, km"
+"Cₚ, Cᵢ, Cᴅ, Cʟ, J","Normalized rewards, costs and common objective",Dimensionless

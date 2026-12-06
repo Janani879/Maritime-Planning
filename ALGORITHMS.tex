@@ -1,0 +1,81 @@
+﻿% Requires \usepackage{algorithm,algpseudocode}
+\begin{algorithm}
+\caption{Uncertainty-aware surveillance task generation}
+\begin{algorithmic}[1]
+\Require Monthly records, marine mask, historical scales, candidate cutoffs and footprint radius
+\Ensure Weighted-medoid tasks and modeled cell footprints
+\For{each decision month $t$}
+  \State Aggregate source records and calculate causal $P_c=\sum_s w_s x_{cst}$
+  \State Estimate the observational index and use the saved causal prior for $I_c=\tfrac12\log(1+v_c/r_c)$
+  \State Screen priority and information candidates and enforce the configured information cap
+  \State Run DBSCAN separately, retain isolated candidates and merge groups sharing cells
+  \For{each merged cluster}
+    \State Choose its weighted medoid $i$ and set $S_i=\{c:d_{\rm hav}(i,c)\le R\}$
+    \State Archive the cluster category, members and all footprint cells
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{Coverage-aware dual-pheromone ACO}
+\begin{algorithmic}[1]
+\Require Valid fleet, fixed common objective, evaluation budget and trail controller
+\Ensure Feasible incumbent routes and trail history
+\State Initialize feasible trails to one and score the feasible empty reference
+\While{iterations and evaluation calls remain}
+  \State Obtain the bounded trail-control action for this block
+  \For{each ant within the remaining budget}
+    \State Initialize covered cells $U$ and randomly order the vessels
+    \While{a vessel has a positive feasible candidate}
+      \State Form marginal reward over $S_i\setminus U$
+      \State Sample using exploration-mixed $(\lambda\tau^P+(1-\lambda)\tau^I)^\alpha\eta^\beta$
+      \State Add $i$ and replace $U$ by $U\cup S_i$
+    \EndWhile
+    \State Evaluate the complete fleet and count the call
+  \EndFor
+  \State Evaluate bounded local proposals and update the feasible incumbent
+  \State Split overlapping destination credit, reinforce independent elites and evaporate each trail
+  \State Apply the stagnation reset if indicated and record the objective history
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{PPO control of bounded trail parameters}
+\begin{algorithmic}[1]
+\Require Chronological training scenarios and separate validation cases
+\Ensure Selected actor and deterministic inference interface
+\For{each rollout}
+  \State Sample a training case, iteration limit and initial trail spread
+  \For{each search block}
+    \State Encode $s_t$; sample and map $a_t$ to $(\lambda,\rho_P,\rho_I)$
+    \State Run the next block and record $r_t$, $s_{t+1}$ and termination
+  \EndFor
+  \State Compute advantages and update the clipped actor and value critic
+  \State Evaluate at the declared checkpoints and retain the best validation anytime score
+\EndFor
+\State Apply the saved policy at inference block boundaries
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{Rolling-horizon Gaussian surveillance simulation}
+\begin{algorithmic}[1]
+\Require Initial belief and fleet, noise, event sequence, optimizer and replanning strategy
+\Ensure Feasible route history and simulated mission rewards
+\State Solve the initial plan and draw the seeded latent and observation noise vectors
+\For{each decision epoch}
+  \State Apply scheduled changes while preserving the executed prefix
+  \State Validate or reoptimize the suffix under the trigger rule
+  \State Execute the next leg per vessel and debit active travel and service
+  \For{each newly observed cell}
+    \State Reveal $Y$ and credit $\frac12\log(1+v/r)$
+    \State Update $\mu\gets\mu+v(Y-\mu)/(v+r)$ and $v\gets vr/(v+r)$
+  \EndFor
+  \State Record mission metrics and charge actual replans
+\EndFor
+\State Execute required terminal returns within the reserved endurance
+\end{algorithmic}
+\end{algorithm}
+

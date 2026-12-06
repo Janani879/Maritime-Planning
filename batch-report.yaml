@@ -1,0 +1,87 @@
+batch_id: "PERSON1-W1-W4"
+completed_tasks:
+  - "W1-DATA"
+  - "W1-U"
+  - "W1-P"
+  - "W1-G"
+  - "W2-GAT"
+  - "W2-TRAIN"
+  - "W3-TASK"
+  - "W4-EVAL"
+  - "W4-FIG"
+  - "W4-DOC"
+blocked_tasks: []
+files_changed:
+  W1-DATA:
+    - file: "spatial_intelligence/data_validation.py"
+      change_type: "created"
+      description: "Validates Phase 1 counts and schemas"
+  W1-U:
+    - file: "spatial_intelligence/uncertainty_model.py"
+      change_type: "created"
+      description: "Computes monthly uncertainty sub-indicators"
+  W1-P:
+    - file: "spatial_intelligence/temporal_persistence.py"
+      change_type: "created"
+      description: "Computes causal persistence and hotspot classes"
+  W1-G:
+    - file: "spatial_intelligence/graph_builder.py"
+      change_type: "created"
+      description: "Exports 505-node spatial graph and node features"
+  W2-GAT:
+    - file: "spatial_intelligence/gat_model.py"
+      change_type: "created"
+      description: "Defines lightweight GATv2 reconstruction model"
+  W2-TRAIN:
+    - file: "spatial_intelligence/train_gat.py"
+      change_type: "created"
+      description: "Chronological masked-feature GAT training"
+  W3-TASK:
+    - file: "spatial_intelligence/task_generation.py"
+      change_type: "created"
+      description: "DBSCAN task generation and GAT-integrated benefit"
+  W4-EVAL:
+    - file: "spatial_intelligence/evaluation.py"
+      change_type: "created"
+      description: "Sensitivity, robustness, DBSCAN and baseline evaluation"
+  W4-FIG:
+    - file: "spatial_intelligence/generate_figures.py"
+      change_type: "created"
+      description: "Publication PNG/PDF figure generation"
+  W4-DOC:
+    - file: "spatial_intelligence/README.md"
+      change_type: "created"
+      description: "Schemas, limitations, and handoff contracts"
+traceability:
+  - requirement: "Preserve completed Phase 1 outputs"
+    plan_item: "Week 1"
+    task: "W1-DATA"
+    files: ["spatial_intelligence/data_validation.py"]
+    status: "completed"
+  - requirement: "Monthly uncertainty and causal persistence"
+    plan_item: "Week 1"
+    task: "W1-U/W1-P"
+    files: ["spatial_intelligence/uncertainty_model.py", "spatial_intelligence/temporal_persistence.py"]
+    status: "completed"
+  - requirement: "505-node graph and learned GAT"
+    plan_item: "Weeks 1-2"
+    task: "W1-G/W2-GAT/W2-TRAIN"
+    files: ["spatial_intelligence/graph_builder.py", "spatial_intelligence/gat_model.py", "spatial_intelligence/train_gat.py"]
+    status: "completed"
+  - requirement: "Task tables and Person 2/3 handoff"
+    plan_item: "Weeks 3-4"
+    task: "W3-TASK/W4-DOC"
+    files: ["spatial_intelligence/task_generation.py", "spatial_intelligence/README.md"]
+    status: "completed"
+protocol_violation: false
+errors: []
+warnings:
+  - "GAT reconstruction is a real held-out metric, not evidence of patrol performance."
+  - "Sensor coverage metadata is incomplete; availability is a proxy."
+test_results:
+  PERSON1-W1-W4:
+    command: "python -m pytest -q"
+    passed: 11
+    failed: 0
+    skipped: 0
+    failures: []

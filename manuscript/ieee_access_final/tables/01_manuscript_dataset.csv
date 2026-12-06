@@ -1,0 +1,4 @@
+﻿Source / provider,Input,Raw geography,2022 regional,Marine retained,Marine cell-month support,Known coverage limit
+"AIS fishing effort, GFW [16]",12 monthly CSVs,0.1° lower-left grid,"647,718.16 h","608,678.08 h",4021,Transmitter/reception coverage unknown
+"Sentinel-1 SAR, GFW [17]",12 workbooks,Point detections,"37,801 detected; 28,167 unmatched; 9,611 matched; 23 unresolved","26,134 unmatched",1185,Scene exposure geometry unavailable
+"Encounters, GFW [18]",1 listing,Event points,584 participant records; 292 unique events,245 events,110,Event listings lack explicit zero observations

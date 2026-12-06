@@ -1,0 +1,4 @@
+dataset,source_rows,valid_region_rows,missing_coordinates,invalid_dates,duplicate_event_ids
+AIS,13463690,78606,0,,
+SAR,2926177,28167,0,0.0,
+Encounters,584,584,0,0.0,0.0

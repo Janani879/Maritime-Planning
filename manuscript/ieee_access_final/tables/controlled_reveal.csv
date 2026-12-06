@@ -1,0 +1,5 @@
+﻿Selection,Replicates,Expected nats,Variance reduction,RMSE reduction,Priority fraction
+Random,6,0.57312,0.00555,0.00036,0.10354
+Highest SPI,6,1.12077,0.01329,0.00784,0.69152
+Highest observational uncertainty,6,0.27637,0.00065,0.00003,0.00043
+Highest expected information,6,1.80280,0.03718,0.00139,0.36996

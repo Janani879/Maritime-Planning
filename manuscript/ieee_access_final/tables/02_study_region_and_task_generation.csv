@@ -1,0 +1,12 @@
+symbol_or_parameter,setting,units_or_context
+Grid dimensions,28 × 22,latitude × longitude
+Marine cells,505,grid centers
+SPI weights,.40 / .40 / .20,AIS / SAR / encounters
+priority_threshold,0.3,Phase 1 setting
+gain_threshold,0.05,Phase 1 setting
+information_candidate_limit,30,Phase 1 setting
+eps_km,80.0,Phase 1 setting
+min_samples,3,Phase 1 setting
+observation_radius_km,75.0,Phase 1 setting
+service_hours,2.0,Phase 1 setting
+deadline_hours,168.0,Phase 1 setting

@@ -1,0 +1,4 @@
+source,input_files,count_or_mass,preprocessing,coverage_limit,period,resolution
+AIS apparent effort,12,608678.080 marine hours,Hours aggregated to grid,Transmitter availability unknown,2022-01 to 2022-12,0.5°
+SAR vessel detections,12,"26,134 unmatched marine detections",Matched/unmatched audit and marine filtering,No footprint coverage data,2022-01 to 2022-12,0.5°
+Vessel encounters,1,245 marine unique events,Deduplicated participant IDs,Uneven observation availability,2022-01 to 2022-12,0.5°

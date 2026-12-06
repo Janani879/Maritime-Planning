@@ -1,0 +1,44 @@
+﻿{
+  "fleet": [
+    {"name": "Vessel A", "start": "r12c07", "terminal": "r12c07", "speed_knots": 14.0, "endurance_hours": 38.0},
+    {"name": "Vessel B", "start": "r20c10", "terminal": "r19c13", "speed_knots": 12.0, "endurance_hours": 33.0}
+  ],
+  "weights": {"priority": 0.46, "information": 0.44, "distance": 0.10, "lateness": 0.18},
+  "priority_deadline_hours": 20.0,
+  "deadline_mode": "soft",
+  "action_bounds": {"low": [0.05, 0.02, 0.02], "high": [0.95, 0.50, 0.50]},
+  "controller_interval": 3,
+  "ppo": {"rollout": 32, "batch": 16, "learning_rate": 0.0007, "train_interval": 2},
+  "dynamic_settings": {"max_epochs": 6, "event_epoch": 1, "periodic_every": 2, "trigger_threshold": 0.09,
+                       "replanning_cost": 0.004, "priority_increase": 0.45, "variance_increase": 0.02,
+                       "urgency_hours": 11.0, "endurance_factor": 0.65},
+  "profiles": {
+    "smoke": {
+      "seeds": [42], "test_months": [11], "static_task_limit": 8,
+      "milp_sizes": [5], "milp_seconds": 8, "ppo_steps": 32, "train_cases": 7,
+      "train_budget": {"iterations": 6, "ants": 2, "local_evaluations": 0},
+      "search_budget": {"iterations": 4, "ants": 3, "local_evaluations": 5},
+      "dynamic_budget": {"iterations": 4, "ants": 3, "local_evaluations": 5},
+      "dynamic_scenarios": ["emerging_priority"], "dynamic_month": 11, "tradeoff_points": 3
+    },
+    "research": {
+      "seeds": [42, 133, 251], "test_months": [11, 12], "static_task_limit": null,
+      "milp_sizes": [5, 8, 10, 12], "milp_seconds": 15, "ppo_steps": 256, "train_cases": 21,
+      "train_budget": {"iterations": 10, "ants": 3, "local_evaluations": 0},
+      "search_budget": {"iterations": 15, "ants": 6, "local_evaluations": 12},
+      "dynamic_budget": {"iterations": 9, "ants": 4, "local_evaluations": 8},
+      "dynamic_scenarios": ["stable", "emerging_priority", "information_deficit", "vessel_unavailable", "reduced_endurance"],
+      "dynamic_month": 12, "tradeoff_points": 5
+    },
+    "extended": {
+      "seeds": [42, 133, 251, 367, 479], "test_months": [11, 12], "static_task_limit": null,
+      "milp_sizes": [5, 8, 10, 12], "milp_seconds": 45, "ppo_steps": 1024, "train_cases": 42,
+      "train_budget": {"iterations": 12, "ants": 4, "local_evaluations": 4},
+      "search_budget": {"iterations": 30, "ants": 10, "local_evaluations": 20},
+      "dynamic_budget": {"iterations": 16, "ants": 6, "local_evaluations": 12},
+      "dynamic_scenarios": ["stable", "emerging_priority", "information_deficit", "vessel_unavailable", "reduced_endurance"],
+      "dynamic_month": 12, "tradeoff_points": 9
+    }
+  }
+}
+

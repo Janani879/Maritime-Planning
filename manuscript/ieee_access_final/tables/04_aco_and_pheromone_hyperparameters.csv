@@ -1,0 +1,13 @@
+symbol_or_parameter,setting,units_or_context
+Ants,4,principal population
+Evaluation budget,101,complete objective calls
+Alpha,1.0,pheromone exponent
+Beta,2.0,heuristic exponent
+Exploration,0.08,uniform probability mixture
+Bounds,0.05–4.0,pheromone units
+Lambda,0.55,tuned fixed
+Priority evaporation,0.18,tuned fixed
+Information evaporation,0.2,tuned fixed
+Deposit multiplier,1.45,peak deposit relative to evaporation
+Local evaluations,2,per principal iteration
+Reset interval,5,stagnant iterations
